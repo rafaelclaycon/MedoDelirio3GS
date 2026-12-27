@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-// A list of sounds that play when tapped. The Sons tab and each reaction are built on it.
+// A list of sounds that play when tapped. The Vírgulas tab and each reaction are built on it.
 @interface SoundListViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
 @property (weak, nonatomic) IBOutlet UITableView *tableView;

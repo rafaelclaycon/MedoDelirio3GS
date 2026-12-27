@@ -78,13 +78,13 @@
                                 <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                 <items>
-                                    <navigationItem title="Sons" id="SLg-g4-jwq"/>
+                                    <navigationItem title="Vírgulas" id="SLg-g4-jwq"/>
                                 </items>
                             </navigationBar>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Sons" image="speaker_icon.png" id="w4k-aE-Alq"/>
+                    <tabBarItem key="tabBarItem" title="Vírgulas" image="speaker_icon.png" id="w4k-aE-Alq"/>
                     <connections>
                         <outlet property="searchBar" destination="sBr-3G-Sq4" id="sOt-3G-Sq6"/>
                         <outlet property="tableView" destination="7bU-be-AEP" id="tVw-3G-Sq2"/>
