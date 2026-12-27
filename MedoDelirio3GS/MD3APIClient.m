@@ -10,14 +10,16 @@
 #import "Sound.h"
 
 // Plain HTTP on purpose: the server's HTTPS doesn't accept the TLS versions iOS 5 uses by default.
-static NSString * const kBaseURL = @"http://medodelirioios.com:8080/api/v3/";
+static NSString * const kBaseURL = @"http://medodelirioios.com:8080/";
 
 @interface MD3APIClient ()
 
 // Answers are parsed here, off the main thread, so the app doesn't freeze on an older iPhone.
 @property (strong, nonatomic) NSOperationQueue *queue;
 
+- (void)getDataAtPath:(NSString *)path completion:(void (^)(NSData *data, NSError *error))completion;
 - (void)getArrayAtPath:(NSString *)path completion:(void (^)(NSArray *array, NSError *error))completion;
+- (NSString *)cachedAudioPathForSound:(Sound *)sound;
 - (NSArray *)soundsFromArray:(NSArray *)soundsData authors:(NSArray *)authorsData;
 
 @end
@@ -52,13 +54,13 @@ static NSString * const kBaseURL = @"http://medodelirioios.com:8080/api/v3/";
         });
     };
     
-    [self getArrayAtPath:@"all-authors" completion:^(NSArray *authorsData, NSError *authorsError) {
+    [self getArrayAtPath:@"api/v3/all-authors" completion:^(NSArray *authorsData, NSError *authorsError) {
         if (authorsError) {
             finish(nil, authorsError);
             return;
         }
         
-        [self getArrayAtPath:@"all-sounds" completion:^(NSArray *soundsData, NSError *soundsError) {
+        [self getArrayAtPath:@"api/v3/all-sounds" completion:^(NSArray *soundsData, NSError *soundsError) {
             if (soundsError) {
                 finish(nil, soundsError);
                 return;
@@ -69,9 +71,44 @@ static NSString * const kBaseURL = @"http://medodelirioios.com:8080/api/v3/";
     }];
 }
 
+- (void)getAudioForSound:(Sound *)sound completion:(void (^)(NSData *, NSError *))completion {
+    void (^finish)(NSData *, NSError *) = ^(NSData *audio, NSError *error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (completion) {
+                completion(audio, error);
+            }
+        });
+    };
+    
+    NSString *cachedPath = [self cachedAudioPathForSound:sound];
+    NSData *cachedAudio = [NSData dataWithContentsOfFile:cachedPath];
+    if (cachedAudio) {
+        finish(cachedAudio, nil);
+        return;
+    }
+    
+    [self getDataAtPath:[NSString stringWithFormat:@"sounds/%@.mp3", sound->id] completion:^(NSData *audio, NSError *error) {
+        if (audio) {
+            [[NSFileManager defaultManager] createDirectoryAtPath:[cachedPath stringByDeletingLastPathComponent]
+                                      withIntermediateDirectories:YES
+                                                       attributes:nil
+                                                            error:NULL];
+            [audio writeToFile:cachedPath atomically:YES];
+        }
+        finish(audio, error);
+    }];
+}
+
 #pragma mark - Private
 
-- (void)getArrayAtPath:(NSString *)path completion:(void (^)(NSArray *, NSError *))completion {
+// In Caches, so iOS can clear the files when it needs the space.
+- (NSString *)cachedAudioPathForSound:(Sound *)sound {
+    NSString *caches = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES) objectAtIndex:0];
+    NSString *fileName = [NSString stringWithFormat:@"%@.mp3", sound->id];
+    return [[caches stringByAppendingPathComponent:@"Sounds"] stringByAppendingPathComponent:fileName];
+}
+
+- (void)getDataAtPath:(NSString *)path completion:(void (^)(NSData *, NSError *))completion {
     NSURL *url = [NSURL URLWithString:[kBaseURL stringByAppendingString:path]];
     
     [NSURLConnection sendAsynchronousRequest:[NSURLRequest requestWithURL:url]
@@ -83,8 +120,20 @@ static NSString * const kBaseURL = @"http://medodelirioios.com:8080/api/v3/";
         }
         
         NSInteger status = [(NSHTTPURLResponse *)response statusCode];
-        if (status != 200 || !data) {
-            completion(nil, [NSError errorWithDomain:NSURLErrorDomain code:NSURLErrorBadServerResponse userInfo:nil]);
+        if (status != 200 || [data length] == 0) {
+            NSInteger code = (status == 404) ? NSURLErrorFileDoesNotExist : NSURLErrorBadServerResponse;
+            completion(nil, [NSError errorWithDomain:NSURLErrorDomain code:code userInfo:nil]);
+            return;
+        }
+        
+        completion(data, nil);
+    }];
+}
+
+- (void)getArrayAtPath:(NSString *)path completion:(void (^)(NSArray *, NSError *))completion {
+    [self getDataAtPath:path completion:^(NSData *data, NSError *error) {
+        if (error) {
+            completion(nil, error);
             return;
         }
         

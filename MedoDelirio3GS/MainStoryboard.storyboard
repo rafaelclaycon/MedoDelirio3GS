@@ -33,6 +33,7 @@
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <connections>
                                     <outlet property="dataSource" destination="3C6-Fc-RZx" id="dSr-3G-Sq1"/>
+                                    <outlet property="delegate" destination="3C6-Fc-RZx" id="dLg-3G-Sq3"/>
                                 </connections>
                             </tableView>
                             <navigationBar contentMode="scaleToFill" id="aXA-LS-82C">

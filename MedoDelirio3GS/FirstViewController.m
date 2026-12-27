@@ -7,14 +7,24 @@
 //
 
 #import "FirstViewController.h"
+#import <AVFoundation/AVFoundation.h>
 #import "MD3APIClient.h"
 #import "Sound.h"
 
-@interface FirstViewController ()
+@interface FirstViewController () <UITableViewDelegate, AVAudioPlayerDelegate>
 
 @property (strong, nonatomic) NSArray *sounds;
 
+// The sound that was tapped. While its audio is still downloading, player is nil.
+@property (strong, nonatomic) Sound *currentSound;
+@property (strong, nonatomic) AVAudioPlayer *player;
+
 - (void)loadSounds;
+- (void)playSound:(Sound *)sound;
+- (void)stopPlaying;
+- (void)showPlaybackError:(NSError *)error;
+- (void)updateCellForSound:(Sound *)sound;
+- (void)updateAccessoryOfCell:(UITableViewCell *)cell forSound:(Sound *)sound;
 
 @end
 
@@ -22,6 +32,8 @@
 
 @synthesize tableView = _tableView;
 @synthesize sounds = _sounds;
+@synthesize currentSound = _currentSound;
+@synthesize player = _player;
 
 - (void)didReceiveMemoryWarning
 {
@@ -34,6 +46,9 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    
+    // Vírgulas play even with the iPhone on silent.
+    [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayback error:NULL];
     
     // iOS 5 can unload the view when memory is low and call this again later.
     if (!self.sounds) {
@@ -105,6 +120,78 @@
     }
 }
 
+#pragma mark - Playback
+
+- (void)playSound:(Sound *)sound
+{
+    [self stopPlaying];
+    self.currentSound = sound;
+    [self updateCellForSound:sound];
+    
+    [[MD3APIClient sharedClient] getAudioForSound:sound completion:^(NSData *audio, NSError *error) {
+        // Stopped, or another one was tapped, while this one was downloading.
+        if (self.currentSound != sound || self.player) {
+            return;
+        }
+        
+        if (audio) {
+            self.player = [[AVAudioPlayer alloc] initWithData:audio error:&error];
+            self.player.delegate = self;
+        }
+        
+        if (![self.player play]) {
+            [self stopPlaying];
+            [self showPlaybackError:error];
+            return;
+        }
+        
+        [self updateCellForSound:sound];
+    }];
+}
+
+- (void)stopPlaying
+{
+    Sound *sound = self.currentSound;
+    
+    self.player.delegate = nil;
+    [self.player stop];
+    self.player = nil;
+    self.currentSound = nil;
+    
+    [self updateCellForSound:sound];
+}
+
+- (void)showPlaybackError:(NSError *)error
+{
+    NSLog(@"Error playing sound: %@", error);
+    
+    NSString *title = @"Não Foi Possível Tocar o Som";
+    NSString *message = @"Verifique a sua conexão com a internet e tente novamente.";
+    if ([error.domain isEqualToString:NSURLErrorDomain] && error.code == NSURLErrorFileDoesNotExist) {
+        title = @"Som Indisponível";
+        message = @"Este som ainda não está no servidor.";
+    }
+    
+    [[[UIAlertView alloc] initWithTitle:title message:message delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
+}
+
+- (void)audioPlayerDidFinishPlaying:(AVAudioPlayer *)player successfully:(BOOL)flag
+{
+    [self stopPlaying];
+}
+
+- (void)audioPlayerDecodeErrorDidOccur:(AVAudioPlayer *)player error:(NSError *)error
+{
+    [self stopPlaying];
+    [self showPlaybackError:error];
+}
+
+// A phone call, for example.
+- (void)audioPlayerBeginInterruption:(AVAudioPlayer *)player
+{
+    [self stopPlaying];
+}
+
 #pragma mark - Table view data source
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
@@ -120,14 +207,53 @@
     if (!cell) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];
         cell.textLabel.font = [UIFont boldSystemFontOfSize:16];
-        cell.selectionStyle = UITableViewCellSelectionStyleNone;
     }
     
     Sound *sound = [self.sounds objectAtIndex:indexPath.row];
     cell.textLabel.text = sound->title;
     cell.detailTextLabel.text = sound->authorName;
+    [self updateAccessoryOfCell:cell forSound:sound];
     
     return cell;
+}
+
+- (void)updateCellForSound:(Sound *)sound
+{
+    if (!sound) {
+        return;
+    }
+    
+    // Gives nil, and does nothing, when the row is off screen.
+    NSUInteger row = [self.sounds indexOfObjectIdenticalTo:sound];
+    UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:[NSIndexPath indexPathForRow:row inSection:0]];
+    [self updateAccessoryOfCell:cell forSound:sound];
+}
+
+- (void)updateAccessoryOfCell:(UITableViewCell *)cell forSound:(Sound *)sound
+{
+    if (sound != self.currentSound) {
+        cell.accessoryView = nil;
+    } else if (self.player) {
+        cell.accessoryView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"speaker_icon.png"]];
+    } else {
+        UIActivityIndicatorView *spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
+        [spinner startAnimating];
+        cell.accessoryView = spinner;
+    }
+}
+
+#pragma mark - Table view delegate
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    
+    Sound *sound = [self.sounds objectAtIndex:indexPath.row];
+    if (sound == self.currentSound) {
+        [self stopPlaying];
+    } else {
+        [self playSound:sound];
+    }
 }
 
 @end

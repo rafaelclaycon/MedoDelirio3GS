@@ -15,6 +15,7 @@
 		D98EDC962D2C6A8200E7EC1C /* graph_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D98EDC942D2C6A8200E7EC1C /* graph_icon@2x.png */; };
 		D99D24562D248C4100188AFC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D99D24552D248C4100188AFC /* UIKit.framework */; };
 		D99D24582D248C4100188AFC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D99D24572D248C4100188AFC /* Foundation.framework */; };
+		D9A5F0012EFF000000A5F001 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D9A5F0022EFF000000A5F001 /* AVFoundation.framework */; };
 		D99D245A2D248C4100188AFC /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D99D24592D248C4100188AFC /* CoreGraphics.framework */; };
 		D99D24602D248C4100188AFC /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D99D245E2D248C4100188AFC /* InfoPlist.strings */; };
 		D99D24622D248C4100188AFC /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = D99D24612D248C4100188AFC /* main.m */; };
@@ -51,6 +52,7 @@
 		D99D24512D248C4100188AFC /* MedoDelirio3GS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MedoDelirio3GS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D99D24552D248C4100188AFC /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		D99D24572D248C4100188AFC /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		D9A5F0022EFF000000A5F001 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		D99D24592D248C4100188AFC /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		D99D245D2D248C4100188AFC /* MedoDelirio3GS-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "MedoDelirio3GS-Info.plist"; sourceTree = "<group>"; };
 		D99D245F2D248C4100188AFC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -83,6 +85,7 @@
 				D99D24562D248C4100188AFC /* UIKit.framework in Frameworks */,
 				D99D24582D248C4100188AFC /* Foundation.framework in Frameworks */,
 				D99D245A2D248C4100188AFC /* CoreGraphics.framework in Frameworks */,
+				D9A5F0012EFF000000A5F001 /* AVFoundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,6 +140,7 @@
 				D99D24552D248C4100188AFC /* UIKit.framework */,
 				D99D24572D248C4100188AFC /* Foundation.framework */,
 				D99D24592D248C4100188AFC /* CoreGraphics.framework */,
+				D9A5F0022EFF000000A5F001 /* AVFoundation.framework */,
 				D99D247E2D248C4100188AFC /* SenTestingKit.framework */,
 			);
 			name = Frameworks;
