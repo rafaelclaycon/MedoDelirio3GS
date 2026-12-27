@@ -6,11 +6,10 @@
 //  Copyright (c) 2024 __MyCompanyName__. All rights reserved.
 //
 
-#import <UIKit/UIKit.h>
+#import "SoundListViewController.h"
 
-@interface FirstViewController : UIViewController <UITableViewDataSource, UIAlertViewDelegate>
+@interface FirstViewController : SoundListViewController <UIAlertViewDelegate>
 
-@property (weak, nonatomic) IBOutlet UITableView *tableView;
 @property (weak, nonatomic) IBOutlet UISearchBar *searchBar;
 
 @end

@@ -21,7 +21,7 @@
 		D99D24622D248C4100188AFC /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = D99D24612D248C4100188AFC /* main.m */; };
 		D99D24662D248C4100188AFC /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = D99D24652D248C4100188AFC /* AppDelegate.m */; };
 		D99D246C2D248C4100188AFC /* FirstViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D99D246B2D248C4100188AFC /* FirstViewController.m */; };
-		D99D24732D248C4100188AFC /* SecondViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D99D24722D248C4100188AFC /* SecondViewController.m */; };
+		D99D24732D248C4100188AFC /* ReactionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D99D24722D248C4100188AFC /* ReactionsViewController.m */; };
 		D99D247F2D248C4100188AFC /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D99D247E2D248C4100188AFC /* SenTestingKit.framework */; };
 		D99D24802D248C4100188AFC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D99D24552D248C4100188AFC /* UIKit.framework */; };
 		D99D24812D248C4100188AFC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D99D24572D248C4100188AFC /* Foundation.framework */; };
@@ -30,6 +30,14 @@
 		D9B091B82D2585F900A30F41 /* Sound.m in Sources */ = {isa = PBXBuildFile; fileRef = D9B091B72D2585F900A30F41 /* Sound.m */; };
 		D9D8E9822D2B9463003A2734 /* MainStoryboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D9D8E9812D2B9463003A2734 /* MainStoryboard.storyboard */; };
 		D9D8E9862D2B9842003A2734 /* MD3APIClient.m in Sources */ = {isa = PBXBuildFile; fileRef = D9D8E9852D2B9842003A2734 /* MD3APIClient.m */; };
+		D9A5F1032F00000000A5F100 /* SoundListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1022F00000000A5F100 /* SoundListViewController.m */; };
+		D9A5F1062F00000000A5F100 /* ReactionGridView.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1052F00000000A5F100 /* ReactionGridView.m */; };
+		D9A5F1092F00000000A5F100 /* ReactionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1082F00000000A5F100 /* ReactionViewController.m */; };
+		D9A5F10C2F00000000A5F100 /* ReactionArt.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F10B2F00000000A5F100 /* ReactionArt.m */; };
+		D9A5F10F2F00000000A5F100 /* Reaction.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F10E2F00000000A5F100 /* Reaction.m */; };
+		D9A5F1112F00000000A5F100 /* grid_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1102F00000000A5F100 /* grid_icon.png */; };
+		D9A5F1132F00000000A5F100 /* grid_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1122F00000000A5F100 /* grid_icon@2x.png */; };
+		D9A5F1152F00000000A5F100 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D9A5F1142F00000000A5F100 /* ImageIO.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,8 +70,8 @@
 		D99D24652D248C4100188AFC /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
 		D99D246A2D248C4100188AFC /* FirstViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FirstViewController.h; sourceTree = "<group>"; };
 		D99D246B2D248C4100188AFC /* FirstViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FirstViewController.m; sourceTree = "<group>"; };
-		D99D24712D248C4100188AFC /* SecondViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SecondViewController.h; sourceTree = "<group>"; };
-		D99D24722D248C4100188AFC /* SecondViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SecondViewController.m; sourceTree = "<group>"; };
+		D99D24712D248C4100188AFC /* ReactionsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ReactionsViewController.h; sourceTree = "<group>"; };
+		D99D24722D248C4100188AFC /* ReactionsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ReactionsViewController.m; sourceTree = "<group>"; };
 		D99D247D2D248C4100188AFC /* MedoDelirio3GSTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MedoDelirio3GSTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D99D247E2D248C4100188AFC /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
 		D99D24862D248C4100188AFC /* MedoDelirio3GSTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "MedoDelirio3GSTests-Info.plist"; sourceTree = "<group>"; };
@@ -75,6 +83,19 @@
 		D9D8E9812D2B9463003A2734 /* MainStoryboard.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = MainStoryboard.storyboard; sourceTree = "<group>"; };
 		D9D8E9842D2B9842003A2734 /* MD3APIClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MD3APIClient.h; sourceTree = "<group>"; };
 		D9D8E9852D2B9842003A2734 /* MD3APIClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MD3APIClient.m; sourceTree = "<group>"; };
+		D9A5F1012F00000000A5F100 /* SoundListViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SoundListViewController.h; sourceTree = "<group>"; };
+		D9A5F1022F00000000A5F100 /* SoundListViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SoundListViewController.m; sourceTree = "<group>"; };
+		D9A5F1042F00000000A5F100 /* ReactionGridView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ReactionGridView.h; sourceTree = "<group>"; };
+		D9A5F1052F00000000A5F100 /* ReactionGridView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ReactionGridView.m; sourceTree = "<group>"; };
+		D9A5F1072F00000000A5F100 /* ReactionViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ReactionViewController.h; sourceTree = "<group>"; };
+		D9A5F1082F00000000A5F100 /* ReactionViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ReactionViewController.m; sourceTree = "<group>"; };
+		D9A5F10A2F00000000A5F100 /* ReactionArt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ReactionArt.h; sourceTree = "<group>"; };
+		D9A5F10B2F00000000A5F100 /* ReactionArt.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ReactionArt.m; sourceTree = "<group>"; };
+		D9A5F10D2F00000000A5F100 /* Reaction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Reaction.h; sourceTree = "<group>"; };
+		D9A5F10E2F00000000A5F100 /* Reaction.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Reaction.m; sourceTree = "<group>"; };
+		D9A5F1102F00000000A5F100 /* grid_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = grid_icon.png; sourceTree = "<group>"; };
+		D9A5F1122F00000000A5F100 /* grid_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "grid_icon@2x.png"; sourceTree = "<group>"; };
+		D9A5F1142F00000000A5F100 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +107,7 @@
 				D99D24582D248C4100188AFC /* Foundation.framework in Frameworks */,
 				D99D245A2D248C4100188AFC /* CoreGraphics.framework in Frameworks */,
 				D9A5F0012EFF000000A5F001 /* AVFoundation.framework in Frameworks */,
+				D9A5F1152F00000000A5F100 /* ImageIO.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -107,6 +129,8 @@
 			children = (
 				D98EDC932D2C6A8200E7EC1C /* graph_icon.png */,
 				D98EDC942D2C6A8200E7EC1C /* graph_icon@2x.png */,
+				D9A5F1102F00000000A5F100 /* grid_icon.png */,
+				D9A5F1122F00000000A5F100 /* grid_icon@2x.png */,
 				D98EDC8F2D2C6A0200E7EC1C /* speaker_icon.png */,
 				D98EDC902D2C6A0200E7EC1C /* speaker_icon@2x.png */,
 				D9179E102D2AE0FD00916777 /* Icon.png */,
@@ -141,6 +165,7 @@
 				D99D24572D248C4100188AFC /* Foundation.framework */,
 				D99D24592D248C4100188AFC /* CoreGraphics.framework */,
 				D9A5F0022EFF000000A5F001 /* AVFoundation.framework */,
+				D9A5F1142F00000000A5F100 /* ImageIO.framework */,
 				D99D247E2D248C4100188AFC /* SenTestingKit.framework */,
 			);
 			name = Frameworks;
@@ -195,6 +220,8 @@
 			children = (
 				D9B091B62D2585F900A30F41 /* Sound.h */,
 				D9B091B72D2585F900A30F41 /* Sound.m */,
+				D9A5F10D2F00000000A5F100 /* Reaction.h */,
+				D9A5F10E2F00000000A5F100 /* Reaction.m */,
 			);
 			name = Models;
 			sourceTree = "<group>";
@@ -213,7 +240,7 @@
 			children = (
 				D9D8E9812D2B9463003A2734 /* MainStoryboard.storyboard */,
 				D9DD5AD62D2B8E71007B0CB4 /* Sounds */,
-				D9DD5AD72D2B900C007B0CB4 /* Trends */,
+				D9DD5AD72D2B900C007B0CB4 /* Reactions */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -223,17 +250,25 @@
 			children = (
 				D99D246A2D248C4100188AFC /* FirstViewController.h */,
 				D99D246B2D248C4100188AFC /* FirstViewController.m */,
+				D9A5F1012F00000000A5F100 /* SoundListViewController.h */,
+				D9A5F1022F00000000A5F100 /* SoundListViewController.m */,
 			);
 			name = Sounds;
 			sourceTree = "<group>";
 		};
-		D9DD5AD72D2B900C007B0CB4 /* Trends */ = {
+		D9DD5AD72D2B900C007B0CB4 /* Reactions */ = {
 			isa = PBXGroup;
 			children = (
-				D99D24712D248C4100188AFC /* SecondViewController.h */,
-				D99D24722D248C4100188AFC /* SecondViewController.m */,
+				D99D24712D248C4100188AFC /* ReactionsViewController.h */,
+				D99D24722D248C4100188AFC /* ReactionsViewController.m */,
+				D9A5F1042F00000000A5F100 /* ReactionGridView.h */,
+				D9A5F1052F00000000A5F100 /* ReactionGridView.m */,
+				D9A5F1072F00000000A5F100 /* ReactionViewController.h */,
+				D9A5F1082F00000000A5F100 /* ReactionViewController.m */,
+				D9A5F10A2F00000000A5F100 /* ReactionArt.h */,
+				D9A5F10B2F00000000A5F100 /* ReactionArt.m */,
 			);
-			name = Trends;
+			name = Reactions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -314,6 +349,8 @@
 				D98EDC922D2C6A0200E7EC1C /* speaker_icon@2x.png in Resources */,
 				D98EDC952D2C6A8200E7EC1C /* graph_icon.png in Resources */,
 				D98EDC962D2C6A8200E7EC1C /* graph_icon@2x.png in Resources */,
+				D9A5F1112F00000000A5F100 /* grid_icon.png in Resources */,
+				D9A5F1132F00000000A5F100 /* grid_icon@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -351,7 +388,12 @@
 				D99D24622D248C4100188AFC /* main.m in Sources */,
 				D99D24662D248C4100188AFC /* AppDelegate.m in Sources */,
 				D99D246C2D248C4100188AFC /* FirstViewController.m in Sources */,
-				D99D24732D248C4100188AFC /* SecondViewController.m in Sources */,
+				D99D24732D248C4100188AFC /* ReactionsViewController.m in Sources */,
+				D9A5F1032F00000000A5F100 /* SoundListViewController.m in Sources */,
+				D9A5F1062F00000000A5F100 /* ReactionGridView.m in Sources */,
+				D9A5F1092F00000000A5F100 /* ReactionViewController.m in Sources */,
+				D9A5F10C2F00000000A5F100 /* ReactionArt.m in Sources */,
+				D9A5F10F2F00000000A5F100 /* Reaction.m in Sources */,
 				D9B091B82D2585F900A30F41 /* Sound.m in Sources */,
 				D9D8E9862D2B9842003A2734 /* MD3APIClient.m in Sources */,
 			);
