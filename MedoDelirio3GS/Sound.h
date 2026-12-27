@@ -8,6 +8,15 @@
 
 #import <Foundation/Foundation.h>
 
+// The same numbers as the modern app's SoundSortOption.
+typedef enum {
+    SoundSortOptionTitle = 0,
+    SoundSortOptionAuthorName = 1,
+    SoundSortOptionMostRecentFirst = 2,
+    SoundSortOptionShortestFirst = 3,
+    SoundSortOptionLongestFirst = 4
+} SoundSortOption;
+
 @interface Sound : NSObject {
     
     @public
@@ -22,20 +31,38 @@
     @public
     NSString *authorName;
     
-    // Title and author without accents or capitals, filled in by prepareForSearch.
+    // Like 2023-09-13T00:00:00Z, so the alphabetical order is also the order in time.
+    @public
+    NSString *dateAdded;
+    
+    // In seconds.
+    @public
+    double duration;
+    
+    // Title and author without accents or capitals, filled in by prepareForSearchAndSorting.
     @private
     NSString *searchableText;
+    
+    // Without accents, also filled in by prepareForSearchAndSorting.
+    @private
+    NSString *sortableTitle;
+    
+    @private
+    NSString *sortableAuthorName;
     
 }
 
 - (void)printGreeting;
 
 // Call it once title and authorName are set.
-- (void)prepareForSearch;
+- (void)prepareForSearchAndSorting;
 
 // YES when every word is in the title or in the author's name. The words come from searchWordsFromText:.
 - (BOOL)matchesSearchWords:(NSArray *)words;
 
 + (NSArray *)searchWordsFromText:(NSString *)text;
+
+// Sounds that tie, like the ones added on the same day, stay in the order they came in.
++ (NSArray *)sortSounds:(NSArray *)sounds by:(SoundSortOption)option;
 
 @end

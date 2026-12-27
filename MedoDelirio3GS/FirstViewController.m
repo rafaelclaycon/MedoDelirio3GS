@@ -10,12 +10,26 @@
 #import "MD3APIClient.h"
 #import "Sound.h"
 
+static NSString * const kSortOptionKey = @"soundSortOption";
+
+// In the same order as the modern app's menu.
+static const SoundSortOption kSortOptions[] = {
+    SoundSortOptionMostRecentFirst,
+    SoundSortOptionShortestFirst,
+    SoundSortOptionTitle,
+    SoundSortOptionAuthorName,
+    SoundSortOptionLongestFirst
+};
+static const NSInteger kSortOptionCount = sizeof(kSortOptions) / sizeof(kSortOptions[0]);
+
 @interface FirstViewController () <UISearchBarDelegate>
 
-// All of them. The ones in the table, visibleSounds, are only the ones that match the search.
+// All of them, already sorted. The ones in the table, visibleSounds, are only the ones that match the search.
 @property (strong, nonatomic) NSArray *sounds;
 
 - (void)loadSounds;
+- (SoundSortOption)sortOption;
+- (NSString *)titleForSortOption:(SoundSortOption)option;
 - (void)updateVisibleSounds;
 - (UIView *)noResultsView;
 
@@ -92,7 +106,7 @@
             return;
         }
         
-        self.sounds = sounds;
+        self.sounds = [Sound sortSounds:sounds by:[self sortOption]];
         [self updateVisibleSounds];
     }];
 }
@@ -102,6 +116,64 @@
     if (buttonIndex != alertView.cancelButtonIndex) {
         [self loadSounds];
     }
+}
+
+#pragma mark - Sorting
+
+- (SoundSortOption)sortOption
+{
+    NSNumber *saved = [[NSUserDefaults standardUserDefaults] objectForKey:kSortOptionKey];
+    return saved ? (SoundSortOption)[saved intValue] : SoundSortOptionMostRecentFirst;
+}
+
+- (NSString *)titleForSortOption:(SoundSortOption)option
+{
+    switch (option) {
+        case SoundSortOptionTitle:
+            return @"Título";
+        case SoundSortOptionAuthorName:
+            return @"Nome do Autor";
+        case SoundSortOptionMostRecentFirst:
+            return @"Mais Recentes no Topo";
+        case SoundSortOptionShortestFirst:
+            return @"Mais Curtas no Topo";
+        case SoundSortOptionLongestFirst:
+            return @"Mais Longas no Topo";
+    }
+    return nil;
+}
+
+- (IBAction)showSortOptions:(id)sender
+{
+    [self.searchBar resignFirstResponder];
+    
+    UIActionSheet *sheet = [[UIActionSheet alloc] initWithTitle:@"Ordenação" delegate:self cancelButtonTitle:nil destructiveButtonTitle:nil otherButtonTitles:nil];
+    for (NSInteger i = 0; i < kSortOptionCount; i++) {
+        NSString *title = [self titleForSortOption:kSortOptions[i]];
+        BOOL isCurrent = (kSortOptions[i] == [self sortOption]);
+        [sheet addButtonWithTitle:(isCurrent ? [@"✓ " stringByAppendingString:title] : title)];
+    }
+    
+    // Added last so that it stays at the bottom.
+    sheet.cancelButtonIndex = [sheet addButtonWithTitle:@"Cancelar"];
+    
+    // From the tab bar, because it would otherwise cover part of the Cancelar button.
+    [sheet showFromTabBar:self.tabBarController.tabBar];
+}
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+    if (buttonIndex < 0 || buttonIndex >= kSortOptionCount) {
+        return;
+    }
+    
+    SoundSortOption option = kSortOptions[buttonIndex];
+    [[NSUserDefaults standardUserDefaults] setObject:[NSNumber numberWithInt:option] forKey:kSortOptionKey];
+    
+    // From the order by title, so that ties always end up in it.
+    self.sounds = [Sound sortSounds:[Sound sortSounds:self.sounds by:SoundSortOptionTitle] by:option];
+    [self updateVisibleSounds];
+    [self.tableView setContentOffset:CGPointZero animated:NO];
 }
 
 #pragma mark - Search

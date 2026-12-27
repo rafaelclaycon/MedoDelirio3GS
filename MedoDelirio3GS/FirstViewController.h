@@ -8,8 +8,10 @@
 
 #import "SoundListViewController.h"
 
-@interface FirstViewController : SoundListViewController <UIAlertViewDelegate>
+@interface FirstViewController : SoundListViewController <UIAlertViewDelegate, UIActionSheetDelegate>
 
 @property (weak, nonatomic) IBOutlet UISearchBar *searchBar;
+
+- (IBAction)showSortOptions:(id)sender;
 
 @end

@@ -11,6 +11,7 @@
 @interface Sound ()
 
 + (NSString *)foldedText:(NSString *)text;
++ (NSComparisonResult)compareDuration:(double)first to:(double)second;
 
 @end
 
@@ -22,8 +23,10 @@
 
 #pragma mark - Search
 
-- (void)prepareForSearch {
+- (void)prepareForSearchAndSorting {
     searchableText = [Sound foldedText:[NSString stringWithFormat:@"%@\n%@", title, authorName]];
+    sortableTitle = [title stringByFoldingWithOptions:NSDiacriticInsensitiveSearch locale:nil];
+    sortableAuthorName = [authorName stringByFoldingWithOptions:NSDiacriticInsensitiveSearch locale:nil];
 }
 
 - (BOOL)matchesSearchWords:(NSArray *)words {
@@ -42,6 +45,34 @@
 
 + (NSString *)foldedText:(NSString *)text {
     return [text stringByFoldingWithOptions:(NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch) locale:nil];
+}
+
+#pragma mark - Sorting
+
++ (NSArray *)sortSounds:(NSArray *)sounds by:(SoundSortOption)option {
+    return [sounds sortedArrayWithOptions:NSSortStable usingComparator:^NSComparisonResult(Sound *a, Sound *b) {
+        switch (option) {
+            // Literal, like the modern app, which puts capitals before lowercase letters.
+            case SoundSortOptionTitle:
+                return [a->sortableTitle compare:b->sortableTitle options:NSLiteralSearch];
+            case SoundSortOptionAuthorName:
+                return [a->sortableAuthorName compare:b->sortableAuthorName options:NSLiteralSearch];
+            case SoundSortOptionMostRecentFirst:
+                return [b->dateAdded compare:a->dateAdded options:NSLiteralSearch];
+            case SoundSortOptionShortestFirst:
+                return [Sound compareDuration:a->duration to:b->duration];
+            case SoundSortOptionLongestFirst:
+                return [Sound compareDuration:b->duration to:a->duration];
+        }
+        return NSOrderedSame;
+    }];
+}
+
++ (NSComparisonResult)compareDuration:(double)first to:(double)second {
+    if (first < second) {
+        return NSOrderedAscending;
+    }
+    return (first > second) ? NSOrderedDescending : NSOrderedSame;
 }
 
 @end

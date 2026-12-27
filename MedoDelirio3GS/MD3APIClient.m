@@ -312,14 +312,13 @@ static NSString * const kBaseURL = @"http://medodelirioios.com:8080/";
         sound->title = [data objectForKey:@"title"];
         sound->authorId = [data objectForKey:@"authorId"];
         sound->authorName = [authorNames objectForKey:sound->authorId];
-        [sound prepareForSearch];
+        sound->dateAdded = [data objectForKey:@"dateAdded"];
+        sound->duration = [[data objectForKey:@"duration"] doubleValue];
+        [sound prepareForSearchAndSorting];
         [sounds addObject:sound];
     }
     
-    [sounds sortUsingComparator:^NSComparisonResult(Sound *a, Sound *b) {
-        return [a->title localizedStandardCompare:b->title];
-    }];
-    return sounds;
+    return [Sound sortSounds:sounds by:SoundSortOptionTitle];
 }
 
 @end

@@ -78,7 +78,13 @@
                                 <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                 <items>
-                                    <navigationItem title="Vírgulas" id="SLg-g4-jwq"/>
+                                    <navigationItem title="Vírgulas" id="SLg-g4-jwq">
+                                        <barButtonItem key="rightBarButtonItem" title="Ordenar" id="oBt-3G-So1">
+                                            <connections>
+                                                <action selector="showSortOptions:" destination="3C6-Fc-RZx" id="oAc-3G-So2"/>
+                                            </connections>
+                                        </barButtonItem>
+                                    </navigationItem>
                                 </items>
                             </navigationBar>
                         </subviews>
@@ -120,6 +126,7 @@
         <class className="FirstViewController" superclassName="SoundListViewController">
             <source key="sourceIdentifier" type="project" relativePath="./Classes/FirstViewController.h"/>
             <relationships>
+                <relationship kind="action" name="showSortOptions:"/>
                 <relationship kind="outlet" name="searchBar" candidateClass="UISearchBar"/>
             </relationships>
         </class>
