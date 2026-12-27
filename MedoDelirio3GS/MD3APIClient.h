@@ -12,6 +12,8 @@
 
 + (MD3APIClient*)sharedClient;
 
-- (void)getSounds:(void (^)(NSArray *data, NSError *error))completion;
+// Gives an array of Sound, sorted by title, with the author names filled in.
+// The completion block runs on the main thread.
+- (void)getSounds:(void (^)(NSArray *sounds, NSError *error))completion;
 
 @end

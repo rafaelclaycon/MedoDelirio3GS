@@ -8,8 +8,20 @@
 
 #import "FirstViewController.h"
 #import "MD3APIClient.h"
+#import "Sound.h"
+
+@interface FirstViewController ()
+
+@property (strong, nonatomic) NSArray *sounds;
+
+- (void)loadSounds;
+
+@end
 
 @implementation FirstViewController
+
+@synthesize tableView = _tableView;
+@synthesize sounds = _sounds;
 
 - (void)didReceiveMemoryWarning
 {
@@ -23,21 +35,16 @@
 {
     [super viewDidLoad];
     
-    [[MD3APIClient sharedClient] getSounds:^(NSArray *data, NSError *error) {
-        if (error) {
-            NSLog(@"Error fetching data: %@", error);
-            return;
-        }
-        
-        NSLog(@"Fetched data: %@", data);
-    }];
+    // iOS 5 can unload the view when memory is low and call this again later.
+    if (!self.sounds) {
+        [self loadSounds];
+    }
 }
 
 - (void)viewDidUnload
 {
     [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
+    self.tableView = nil;
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -64,6 +71,63 @@
 {
     // Return YES for supported orientations
     return (interfaceOrientation != UIInterfaceOrientationPortraitUpsideDown);
+}
+
+#pragma mark - Loading
+
+- (void)loadSounds
+{
+    [UIApplication sharedApplication].networkActivityIndicatorVisible = YES;
+    
+    [[MD3APIClient sharedClient] getSounds:^(NSArray *sounds, NSError *error) {
+        [UIApplication sharedApplication].networkActivityIndicatorVisible = NO;
+        
+        if (error) {
+            NSLog(@"Error fetching sounds: %@", error);
+            UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Não Foi Possível Carregar os Sons"
+                                                            message:@"Verifique a sua conexão com a internet e tente novamente."
+                                                           delegate:self
+                                                  cancelButtonTitle:@"Cancelar"
+                                                  otherButtonTitles:@"Tentar Novamente", nil];
+            [alert show];
+            return;
+        }
+        
+        self.sounds = sounds;
+        [self.tableView reloadData];
+    }];
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+    if (buttonIndex != alertView.cancelButtonIndex) {
+        [self loadSounds];
+    }
+}
+
+#pragma mark - Table view data source
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+    return [self.sounds count];
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    static NSString *cellIdentifier = @"SoundCell";
+    
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    if (!cell) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];
+        cell.textLabel.font = [UIFont boldSystemFontOfSize:16];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    }
+    
+    Sound *sound = [self.sounds objectAtIndex:indexPath.row];
+    cell.textLabel.text = sound->title;
+    cell.detailTextLabel.text = sound->authorName;
+    
+    return cell;
 }
 
 @end
