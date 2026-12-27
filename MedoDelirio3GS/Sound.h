@@ -22,8 +22,20 @@
     @public
     NSString *authorName;
     
+    // Title and author without accents or capitals, filled in by prepareForSearch.
+    @private
+    NSString *searchableText;
+    
 }
 
 - (void)printGreeting;
+
+// Call it once title and authorName are set.
+- (void)prepareForSearch;
+
+// YES when every word is in the title or in the author's name. The words come from searchWordsFromText:.
+- (BOOL)matchesSearchWords:(NSArray *)words;
+
++ (NSArray *)searchWordsFromText:(NSString *)text;
 
 @end

@@ -164,6 +164,7 @@ static NSString * const kBaseURL = @"http://medodelirioios.com:8080/";
         sound->title = [data objectForKey:@"title"];
         sound->authorId = [data objectForKey:@"authorId"];
         sound->authorName = [authorNames objectForKey:sound->authorId];
+        [sound prepareForSearch];
         [sounds addObject:sound];
     }
     
