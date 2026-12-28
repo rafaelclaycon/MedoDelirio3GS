@@ -8,6 +8,7 @@
 
 #import "SoundListViewController.h"
 #import <AVFoundation/AVFoundation.h>
+#import "EpisodePlayer.h"
 #import "MD3APIClient.h"
 #import "Sound.h"
 
@@ -35,14 +36,6 @@ static __weak SoundListViewController *playingList = nil;
 @synthesize player = _player;
 
 #pragma mark - View lifecycle
-
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-    
-    // Vírgulas play even with the iPhone on silent.
-    [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayback error:NULL];
-}
 
 - (void)viewDidUnload
 {
@@ -76,6 +69,9 @@ static __weak SoundListViewController *playingList = nil;
             self.player = [[AVAudioPlayer alloc] initWithData:audio error:&error];
             self.player.delegate = self;
         }
+        if (self.player) {
+            [[EpisodePlayer sharedPlayer] pause];
+        }
         
         if (![self.player play]) {
             [self stopPlaying];
@@ -85,6 +81,11 @@ static __weak SoundListViewController *playingList = nil;
         
         [self updateCellForSound:sound];
     }];
+}
+
++ (void)stopPlayingAnyList
+{
+    [playingList stopPlaying];
 }
 
 - (void)stopPlaying

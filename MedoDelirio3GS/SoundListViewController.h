@@ -18,4 +18,7 @@
 
 - (void)stopPlaying;
 
+// For when something else is about to play.
++ (void)stopPlayingAnyList;
+
 @end

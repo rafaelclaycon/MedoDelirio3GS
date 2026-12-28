@@ -38,6 +38,31 @@
 		D9A5F1112F00000000A5F100 /* grid_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1102F00000000A5F100 /* grid_icon.png */; };
 		D9A5F1132F00000000A5F100 /* grid_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1122F00000000A5F100 /* grid_icon@2x.png */; };
 		D9A5F1152F00000000A5F100 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D9A5F1142F00000000A5F100 /* ImageIO.framework */; };
+		D9A5F1182F00000000A5F100 /* EpisodesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1172F00000000A5F100 /* EpisodesViewController.m */; };
+		D9A5F11B2F00000000A5F100 /* EpisodeCell.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F11A2F00000000A5F100 /* EpisodeCell.m */; };
+		D9A5F11E2F00000000A5F100 /* NowPlayingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F11D2F00000000A5F100 /* NowPlayingViewController.m */; };
+		D9A5F1212F00000000A5F100 /* PodcastClient.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1202F00000000A5F100 /* PodcastClient.m */; };
+		D9A5F1242F00000000A5F100 /* FeedParser.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1232F00000000A5F100 /* FeedParser.m */; };
+		D9A5F1272F00000000A5F100 /* EpisodeStore.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1262F00000000A5F100 /* EpisodeStore.m */; };
+		D9A5F12A2F00000000A5F100 /* EpisodePlayer.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1292F00000000A5F100 /* EpisodePlayer.m */; };
+		D9A5F12D2F00000000A5F100 /* SystemControls.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F12C2F00000000A5F100 /* SystemControls.m */; };
+		D9A5F1302F00000000A5F100 /* Episode.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F12F2F00000000A5F100 /* Episode.m */; };
+		D9A5F1332F00000000A5F100 /* Application.m in Sources */ = {isa = PBXBuildFile; fileRef = D9A5F1322F00000000A5F100 /* Application.m */; };
+		D9A5F1352F00000000A5F100 /* microphone_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1342F00000000A5F100 /* microphone_icon.png */; };
+		D9A5F1372F00000000A5F100 /* microphone_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1362F00000000A5F100 /* microphone_icon@2x.png */; };
+		D9A5F1392F00000000A5F100 /* pause.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1382F00000000A5F100 /* pause.png */; };
+		D9A5F13B2F00000000A5F100 /* pause@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F13A2F00000000A5F100 /* pause@2x.png */; };
+		D9A5F13D2F00000000A5F100 /* play.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F13C2F00000000A5F100 /* play.png */; };
+		D9A5F13F2F00000000A5F100 /* play@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F13E2F00000000A5F100 /* play@2x.png */; };
+		D9A5F1412F00000000A5F100 /* played_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1402F00000000A5F100 /* played_icon.png */; };
+		D9A5F1432F00000000A5F100 /* played_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1422F00000000A5F100 /* played_icon@2x.png */; };
+		D9A5F1452F00000000A5F100 /* skip_back.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1442F00000000A5F100 /* skip_back.png */; };
+		D9A5F1472F00000000A5F100 /* skip_back@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1462F00000000A5F100 /* skip_back@2x.png */; };
+		D9A5F1492F00000000A5F100 /* skip_forward.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F1482F00000000A5F100 /* skip_forward.png */; };
+		D9A5F14B2F00000000A5F100 /* skip_forward@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = D9A5F14A2F00000000A5F100 /* skip_forward@2x.png */; };
+		D9A5F14D2F00000000A5F100 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D9A5F14C2F00000000A5F100 /* AudioToolbox.framework */; };
+		D9A5F14F2F00000000A5F100 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D9A5F14E2F00000000A5F100 /* CoreMedia.framework */; };
+		D9A5F1512F00000000A5F100 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D9A5F1502F00000000A5F100 /* MediaPlayer.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -96,6 +121,41 @@
 		D9A5F1102F00000000A5F100 /* grid_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = grid_icon.png; sourceTree = "<group>"; };
 		D9A5F1122F00000000A5F100 /* grid_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "grid_icon@2x.png"; sourceTree = "<group>"; };
 		D9A5F1142F00000000A5F100 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		D9A5F1162F00000000A5F100 /* EpisodesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EpisodesViewController.h; sourceTree = "<group>"; };
+		D9A5F1172F00000000A5F100 /* EpisodesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EpisodesViewController.m; sourceTree = "<group>"; };
+		D9A5F1192F00000000A5F100 /* EpisodeCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EpisodeCell.h; sourceTree = "<group>"; };
+		D9A5F11A2F00000000A5F100 /* EpisodeCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EpisodeCell.m; sourceTree = "<group>"; };
+		D9A5F11C2F00000000A5F100 /* NowPlayingViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NowPlayingViewController.h; sourceTree = "<group>"; };
+		D9A5F11D2F00000000A5F100 /* NowPlayingViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NowPlayingViewController.m; sourceTree = "<group>"; };
+		D9A5F11F2F00000000A5F100 /* PodcastClient.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PodcastClient.h; sourceTree = "<group>"; };
+		D9A5F1202F00000000A5F100 /* PodcastClient.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PodcastClient.m; sourceTree = "<group>"; };
+		D9A5F1222F00000000A5F100 /* FeedParser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FeedParser.h; sourceTree = "<group>"; };
+		D9A5F1232F00000000A5F100 /* FeedParser.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FeedParser.m; sourceTree = "<group>"; };
+		D9A5F1252F00000000A5F100 /* EpisodeStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EpisodeStore.h; sourceTree = "<group>"; };
+		D9A5F1262F00000000A5F100 /* EpisodeStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EpisodeStore.m; sourceTree = "<group>"; };
+		D9A5F1282F00000000A5F100 /* EpisodePlayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EpisodePlayer.h; sourceTree = "<group>"; };
+		D9A5F1292F00000000A5F100 /* EpisodePlayer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EpisodePlayer.m; sourceTree = "<group>"; };
+		D9A5F12B2F00000000A5F100 /* SystemControls.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SystemControls.h; sourceTree = "<group>"; };
+		D9A5F12C2F00000000A5F100 /* SystemControls.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SystemControls.m; sourceTree = "<group>"; };
+		D9A5F12E2F00000000A5F100 /* Episode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Episode.h; sourceTree = "<group>"; };
+		D9A5F12F2F00000000A5F100 /* Episode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Episode.m; sourceTree = "<group>"; };
+		D9A5F1312F00000000A5F100 /* Application.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Application.h; sourceTree = "<group>"; };
+		D9A5F1322F00000000A5F100 /* Application.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Application.m; sourceTree = "<group>"; };
+		D9A5F1342F00000000A5F100 /* microphone_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = microphone_icon.png; sourceTree = "<group>"; };
+		D9A5F1362F00000000A5F100 /* microphone_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "microphone_icon@2x.png"; sourceTree = "<group>"; };
+		D9A5F1382F00000000A5F100 /* pause.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pause.png; sourceTree = "<group>"; };
+		D9A5F13A2F00000000A5F100 /* pause@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "pause@2x.png"; sourceTree = "<group>"; };
+		D9A5F13C2F00000000A5F100 /* play.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = play.png; sourceTree = "<group>"; };
+		D9A5F13E2F00000000A5F100 /* play@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "play@2x.png"; sourceTree = "<group>"; };
+		D9A5F1402F00000000A5F100 /* played_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = played_icon.png; sourceTree = "<group>"; };
+		D9A5F1422F00000000A5F100 /* played_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "played_icon@2x.png"; sourceTree = "<group>"; };
+		D9A5F1442F00000000A5F100 /* skip_back.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = skip_back.png; sourceTree = "<group>"; };
+		D9A5F1462F00000000A5F100 /* skip_back@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "skip_back@2x.png"; sourceTree = "<group>"; };
+		D9A5F1482F00000000A5F100 /* skip_forward.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = skip_forward.png; sourceTree = "<group>"; };
+		D9A5F14A2F00000000A5F100 /* skip_forward@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "skip_forward@2x.png"; sourceTree = "<group>"; };
+		D9A5F14C2F00000000A5F100 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		D9A5F14E2F00000000A5F100 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
+		D9A5F1502F00000000A5F100 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -108,6 +168,9 @@
 				D99D245A2D248C4100188AFC /* CoreGraphics.framework in Frameworks */,
 				D9A5F0012EFF000000A5F001 /* AVFoundation.framework in Frameworks */,
 				D9A5F1152F00000000A5F100 /* ImageIO.framework in Frameworks */,
+				D9A5F14D2F00000000A5F100 /* AudioToolbox.framework in Frameworks */,
+				D9A5F14F2F00000000A5F100 /* CoreMedia.framework in Frameworks */,
+				D9A5F1512F00000000A5F100 /* MediaPlayer.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -131,6 +194,18 @@
 				D98EDC942D2C6A8200E7EC1C /* graph_icon@2x.png */,
 				D9A5F1102F00000000A5F100 /* grid_icon.png */,
 				D9A5F1122F00000000A5F100 /* grid_icon@2x.png */,
+				D9A5F1342F00000000A5F100 /* microphone_icon.png */,
+				D9A5F1362F00000000A5F100 /* microphone_icon@2x.png */,
+				D9A5F1382F00000000A5F100 /* pause.png */,
+				D9A5F13A2F00000000A5F100 /* pause@2x.png */,
+				D9A5F13C2F00000000A5F100 /* play.png */,
+				D9A5F13E2F00000000A5F100 /* play@2x.png */,
+				D9A5F1402F00000000A5F100 /* played_icon.png */,
+				D9A5F1422F00000000A5F100 /* played_icon@2x.png */,
+				D9A5F1442F00000000A5F100 /* skip_back.png */,
+				D9A5F1462F00000000A5F100 /* skip_back@2x.png */,
+				D9A5F1482F00000000A5F100 /* skip_forward.png */,
+				D9A5F14A2F00000000A5F100 /* skip_forward@2x.png */,
 				D98EDC8F2D2C6A0200E7EC1C /* speaker_icon.png */,
 				D98EDC902D2C6A0200E7EC1C /* speaker_icon@2x.png */,
 				D9179E102D2AE0FD00916777 /* Icon.png */,
@@ -166,6 +241,9 @@
 				D99D24592D248C4100188AFC /* CoreGraphics.framework */,
 				D9A5F0022EFF000000A5F001 /* AVFoundation.framework */,
 				D9A5F1142F00000000A5F100 /* ImageIO.framework */,
+				D9A5F14C2F00000000A5F100 /* AudioToolbox.framework */,
+				D9A5F14E2F00000000A5F100 /* CoreMedia.framework */,
+				D9A5F1502F00000000A5F100 /* MediaPlayer.framework */,
 				D99D247E2D248C4100188AFC /* SenTestingKit.framework */,
 			);
 			name = Frameworks;
@@ -188,6 +266,8 @@
 			children = (
 				D99D24642D248C4100188AFC /* AppDelegate.h */,
 				D99D24652D248C4100188AFC /* AppDelegate.m */,
+				D9A5F1312F00000000A5F100 /* Application.h */,
+				D9A5F1322F00000000A5F100 /* Application.m */,
 				D99D245D2D248C4100188AFC /* MedoDelirio3GS-Info.plist */,
 				D99D245E2D248C4100188AFC /* InfoPlist.strings */,
 				D99D24612D248C4100188AFC /* main.m */,
@@ -222,6 +302,8 @@
 				D9B091B72D2585F900A30F41 /* Sound.m */,
 				D9A5F10D2F00000000A5F100 /* Reaction.h */,
 				D9A5F10E2F00000000A5F100 /* Reaction.m */,
+				D9A5F12E2F00000000A5F100 /* Episode.h */,
+				D9A5F12F2F00000000A5F100 /* Episode.m */,
 			);
 			name = Models;
 			sourceTree = "<group>";
@@ -231,6 +313,16 @@
 			children = (
 				D9D8E9842D2B9842003A2734 /* MD3APIClient.h */,
 				D9D8E9852D2B9842003A2734 /* MD3APIClient.m */,
+				D9A5F11F2F00000000A5F100 /* PodcastClient.h */,
+				D9A5F1202F00000000A5F100 /* PodcastClient.m */,
+				D9A5F1222F00000000A5F100 /* FeedParser.h */,
+				D9A5F1232F00000000A5F100 /* FeedParser.m */,
+				D9A5F1252F00000000A5F100 /* EpisodeStore.h */,
+				D9A5F1262F00000000A5F100 /* EpisodeStore.m */,
+				D9A5F1282F00000000A5F100 /* EpisodePlayer.h */,
+				D9A5F1292F00000000A5F100 /* EpisodePlayer.m */,
+				D9A5F12B2F00000000A5F100 /* SystemControls.h */,
+				D9A5F12C2F00000000A5F100 /* SystemControls.m */,
 			);
 			name = Data;
 			sourceTree = "<group>";
@@ -241,6 +333,7 @@
 				D9D8E9812D2B9463003A2734 /* MainStoryboard.storyboard */,
 				D9DD5AD62D2B8E71007B0CB4 /* Sounds */,
 				D9DD5AD72D2B900C007B0CB4 /* Reactions */,
+				D9A5F1522F00000000A5F100 /* Episodes */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -269,6 +362,19 @@
 				D9A5F10B2F00000000A5F100 /* ReactionArt.m */,
 			);
 			name = Reactions;
+			sourceTree = "<group>";
+		};
+		D9A5F1522F00000000A5F100 /* Episodes */ = {
+			isa = PBXGroup;
+			children = (
+				D9A5F1162F00000000A5F100 /* EpisodesViewController.h */,
+				D9A5F1172F00000000A5F100 /* EpisodesViewController.m */,
+				D9A5F1192F00000000A5F100 /* EpisodeCell.h */,
+				D9A5F11A2F00000000A5F100 /* EpisodeCell.m */,
+				D9A5F11C2F00000000A5F100 /* NowPlayingViewController.h */,
+				D9A5F11D2F00000000A5F100 /* NowPlayingViewController.m */,
+			);
+			name = Episodes;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -351,6 +457,18 @@
 				D98EDC962D2C6A8200E7EC1C /* graph_icon@2x.png in Resources */,
 				D9A5F1112F00000000A5F100 /* grid_icon.png in Resources */,
 				D9A5F1132F00000000A5F100 /* grid_icon@2x.png in Resources */,
+				D9A5F1352F00000000A5F100 /* microphone_icon.png in Resources */,
+				D9A5F1372F00000000A5F100 /* microphone_icon@2x.png in Resources */,
+				D9A5F1392F00000000A5F100 /* pause.png in Resources */,
+				D9A5F13B2F00000000A5F100 /* pause@2x.png in Resources */,
+				D9A5F13D2F00000000A5F100 /* play.png in Resources */,
+				D9A5F13F2F00000000A5F100 /* play@2x.png in Resources */,
+				D9A5F1412F00000000A5F100 /* played_icon.png in Resources */,
+				D9A5F1432F00000000A5F100 /* played_icon@2x.png in Resources */,
+				D9A5F1452F00000000A5F100 /* skip_back.png in Resources */,
+				D9A5F1472F00000000A5F100 /* skip_back@2x.png in Resources */,
+				D9A5F1492F00000000A5F100 /* skip_forward.png in Resources */,
+				D9A5F14B2F00000000A5F100 /* skip_forward@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -394,6 +512,16 @@
 				D9A5F1092F00000000A5F100 /* ReactionViewController.m in Sources */,
 				D9A5F10C2F00000000A5F100 /* ReactionArt.m in Sources */,
 				D9A5F10F2F00000000A5F100 /* Reaction.m in Sources */,
+				D9A5F1182F00000000A5F100 /* EpisodesViewController.m in Sources */,
+				D9A5F11B2F00000000A5F100 /* EpisodeCell.m in Sources */,
+				D9A5F11E2F00000000A5F100 /* NowPlayingViewController.m in Sources */,
+				D9A5F1212F00000000A5F100 /* PodcastClient.m in Sources */,
+				D9A5F1242F00000000A5F100 /* FeedParser.m in Sources */,
+				D9A5F1272F00000000A5F100 /* EpisodeStore.m in Sources */,
+				D9A5F12A2F00000000A5F100 /* EpisodePlayer.m in Sources */,
+				D9A5F12D2F00000000A5F100 /* SystemControls.m in Sources */,
+				D9A5F1302F00000000A5F100 /* Episode.m in Sources */,
+				D9A5F1332F00000000A5F100 /* Application.m in Sources */,
 				D9B091B82D2585F900A30F41 /* Sound.m in Sources */,
 				D9D8E9862D2B9842003A2734 /* MD3APIClient.m in Sources */,
 			);

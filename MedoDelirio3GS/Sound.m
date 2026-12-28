@@ -10,7 +10,6 @@
 
 @interface Sound ()
 
-+ (NSString *)foldedText:(NSString *)text;
 + (NSComparisonResult)compareDuration:(double)first to:(double)second;
 
 @end
@@ -30,8 +29,12 @@
 }
 
 - (BOOL)matchesSearchWords:(NSArray *)words {
+    return [Sound foldedText:searchableText hasSearchWords:words];
+}
+
++ (BOOL)foldedText:(NSString *)foldedText hasSearchWords:(NSArray *)words {
     for (NSString *word in words) {
-        if ([searchableText rangeOfString:word options:NSLiteralSearch].location == NSNotFound) {
+        if ([foldedText rangeOfString:word options:NSLiteralSearch].location == NSNotFound) {
             return NO;
         }
     }

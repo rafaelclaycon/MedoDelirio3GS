@@ -62,6 +62,12 @@ typedef enum {
 
 + (NSArray *)searchWordsFromText:(NSString *)text;
 
+// Without accents or capitals.
++ (NSString *)foldedText:(NSString *)text;
+
+// YES when every word is in the text, which comes from foldedText:.
++ (BOOL)foldedText:(NSString *)foldedText hasSearchWords:(NSArray *)words;
+
 // Sounds that tie, like the ones added on the same day, stay in the order they came in.
 + (NSArray *)sortSounds:(NSArray *)sounds by:(SoundSortOption)option;
 

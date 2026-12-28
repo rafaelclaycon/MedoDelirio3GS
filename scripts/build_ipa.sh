@@ -77,7 +77,8 @@ BUNDLE="$WORK/Payload/$APP.app"
 mkdir -p "$BUNDLE/en.lproj"
 # No -fobjc-arc here: it would add a helper for iOS 4 that doesn't link with this SDK.
 "${CC[@]}" -dead_strip "$WORK"/obj/*.o -framework UIKit -framework Foundation -framework CoreGraphics \
-    -framework AVFoundation -framework ImageIO -lobjc -o "$BUNDLE/$APP"
+    -framework AVFoundation -framework AudioToolbox -framework CoreMedia -framework ImageIO \
+    -framework MediaPlayer -lobjc -o "$BUNDLE/$APP"
 
 step "Compiling the storyboard"
 # Today's ibtool stops at iOS 7, so its result is rewritten the way Xcode did it in 2012.
